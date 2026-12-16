@@ -1,0 +1,585 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+            "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+
+  <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+
+  <meta name="GENERATOR" content="Mozilla/4.7 [en] (X11; I; Linux 2.2.12-20 i686) [Netscape]">
+
+  <meta http-equiv="content-type" content="text/html; charset=ISO-8859-1">
+  <title>LAME Changelog</title>
+
+
+</head>
+
+
+<body style="color: rgb(0, 0, 0); background-color: rgb(255, 255, 255);" alink="#bbbbbb" link="#888888" vlink="#555555">
+
+<center>
+<h1>History</h1>
+
+</center>
+
+Starting with LAME 3.0: <br>
+
+<font color="#ff0000">red = features and bug fixes which
+affect quality</font> <br>
+
+<font color="#3366ff">blue = features and bug fixes which
+affect speed</font> <br>
+
+black = usability, portability, other
+
+<hr>
+<h3>LAME 3.100&nbsp; &nbsp;2017 (in preparation)</h3>
+<ul>
+  <li>Rog&eacute;rio Brito
+    <ul>
+      <li>
+	Don't include the debian directory as one that is needed during
+	builds.  Patch taken from Debian's packaging of lame.
+      </li>
+      <li>
+	Resurrect Owen Taylor's code dated from 97-11-3 to properly deal
+	with GTK1.  This was transplanted back from aclocal.m4 with a patch
+	provided by Andres Mejia. This change makes it easy to regenerate
+	autotools' files with a simple invocation of <code>autoconf -vfi</code>.
+      </li>
+      <li>
+	Fix possible race condition causing build failures in libmp3lame.
+	Discovered in automated builds by the Debian project with patch
+	provided by Andres Mejia.
+      </li>
+    </ul>
+  </li>
+  <li>Robert Hegemann
+    <ul>
+      <li>Improved detection of MPEG audio data in RIFF WAVE files. Tracker item <i>[ 3545112 ] Invalid sampling detection</i>
+      </li>
+      <li>New switch <b>--gain &lt;decibel&gt;</b>, range -20.0 to +12.0, a more convenient way to apply Gain adjustment in decibels,
+      than the use of <i>--scale &lt;factor&gt;</i>.
+      </li>
+      <li>Fix for tracker item <i>[ 3558466 ] Bug in path handling</i>
+      </li>
+      <li>Fix for tracker item <i>[ 3567844 ] problem with Tag genre</i>
+      </li>
+      <li>Fix for tracker item <i>[ 3565659 ] no progress indication with pipe input</i>
+      </li>
+      <li>Fix for tracker item <i>[ 3544957 ] scale (empty) silent encode without warning</i>
+      </li>
+      <li>Fix for tracker item <i>[ 3580176 ] environment variable LAMEOPT doesn't work anymore</i>
+      </li>
+      <li>Fix for tracker item <i>[ 3608583 ] input file name displayed with wrong character encoding (on windows console with CP_UTF8)</i>
+      </li>
+      <li>Fix for bug ticket <i>[ #447 ] Fix dereference NULL and Buffer not NULL terminated issues. Thanks to Surabhi Mishra</i>
+      </li>
+      <li>Fix for bug ticket <i>[ #445 ] dereference of a null pointer possible in loop. Thanks to Renu Tyagi</i>
+      </li>
+      <li>Fix for bug ticket <i>[ #449 ] Make sure functions with SSE instructions maintain their own properly aligned stack. Thanks to Fabian Greffrath</i>
+      </li>
+      <li>Fix for bug ticket <i>[ #458 ] Multiple Stack and Heap Corruptions from Malicious File. Thanks to Gareth Evans and Elio Blanca</i>
+      </li>
+      <li>Fix for bug ticket <i>[ #460 ] A division by zero vulnerability. Thanks to Wang Shiyang, Liu Bingchang</i>
+      </li>
+      <li>Fix for bug ticket <i>[ #461 ] CVE-2017-9410 fill_buffer_resample function in libmp3lame/util.c heap-based buffer over-read and ap</i>
+      </li>
+      <li>Fix for bug ticket <i>[ #462 ] CVE-2017-9411 fill_buffer_resample function in libmp3lame/util.c invalid memory read and application crash</i>
+      </li>
+      <li>Fix for bug ticket <i>[ #463 ] CVE-2017-9412 unpack_read_samples function in frontend/get_audio.c invalid memory read and application crash</i>
+      </li>
+      <li>Fix for bug ticket <i>[ #434 ] clip detect scale suggestion unaware of scale input value</i>
+      </li>
+      <li>HIP decoder bug fixed: decoding mixed blocks of lower sample frequency Layer3 data resulted in internal buffer overflow (write). Thanks to Henri Salo</i>
+      </li>
+    </ul>
+  </li>
+  <li>Alexander Leidinger
+    <ul>
+      <li>Feature request, patch ticket <i>[ #27 ] Add lame_encode_buffer_interleaved_int() by Michael Fink</i>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<br>
+<hr>
+<h3>LAME 3.99.5&nbsp; &nbsp;February 28 2012</h3>
+<ul>
+  <li>Rog&eacute;rio Brito
+    <ul>
+      <li>autotools: Fix compilation on alpha using proper ifdef guards. Thanks to Andres Mejia.
+      </li>
+      <li>Small correction of the documentation.
+      </li>
+    </ul>
+  </li>
+  <li>Robert Hegemann
+    <ul>
+      <li>Workaround for cygwin build problem. Tracker item <i>[ 3480692 ] mingw-w64 compilation error</i>
+      </li>
+      <li>Fix for a problem when LAME is compiled with <i>fast floating point math</i>. It could result in <i>bitrate bloat</i> with silent input data.
+      </li>
+      <li><font color="#ff0000">Bug fix for tracker item <i>[ 3486753 ] Artifacts at the beginning of <b>decoded</b> file</i></font>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<br>
+<h3>LAME 3.99.4&nbsp; &nbsp;January 25 2012</h3>
+<ul>
+  <li>Robert Hegemann
+    <ul>
+      <li>Fix for tracker item <i>[ 3475581 ] lame crashes at .w64 input file</i> 
+      </li>
+      <li>Addressing things brought to attention by tracker item <i>[ 3463197 ] 3.99.x problem WFED and PCST frames </i>
+      <ul><li> WFED and PCST frames can now be added, to tag podcasts iTunes recognizes</li>
+          <li> USER frames are now supported</li>
+          <li> COMM frames can now have a description, when passed via --tv "COMM=description=full text"</li>
+          <li> possible divide-by-zero exception should be fixed</li>
+          <li> adding malformed user-defined-frames could result in abnormal program termination, fixed</li>
+      </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<br>
+<h3>LAME 3.99.3&nbsp; &nbsp;November 26 2011</h3>
+<ul>
+  <li>Robert Hegemann
+    <ul>
+      <li>Fix for tracker item <i>[ 3441349 ] --tg does not handle genre number when adding unicode tag</i> 
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<br>
+<h3>LAME 3.99.2&nbsp; &nbsp;November 18 2011</h3>
+<ul>
+  <li>Robert Hegemann
+    <ul>
+      <li>Due to some bugs in 3rd party HW/SW decoders, those were not
+          be able to make use of LAME's extended info tag anymore,
+          resulting in problems with things like gapless playback.
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<br>
+<h3>LAME 3.99.1&nbsp; &nbsp;November 5 2011</h3>
+<ul>
+  <li>Robert Hegemann
+    <ul>
+      <li>Fixes for several issues with ID3v2 unicode tags, using Big-Endian text encodings.
+          Because of several other software (like Windows Media Player),
+          LAME writes Little-Endian unicode tags only.<br>
+          Thanks to Taihei Monma, for reporting these issues.
+          Tracker items: <i>[ 3431203, 3431222, 3431241 ]</i>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<br>
+<h3>LAME 3.99&nbsp; &nbsp;October 15 2011</h3>
+<ul>
+  <li>3.99 beta 1 becomes 3.99 </li>
+</ul>
+
+<br>
+<h3>LAME 3.99 beta 1&nbsp; &nbsp;not yet released</h3>
+<ul>
+  <li>Robert Hegemann
+    <ul>
+      <li>Fix for Bugtracker item <i>[ 3395813 ] id3tag_set_fieldvalue for URL link frames Broken</i>
+      </li>
+      <li>Fix for Bugtracker item <i>[ 3368977 ] Wave Parser doesn't pad chunks</i>
+      </li>
+      <li>Fix for Bugtracker item <i>[ 3034259 ] confusing fatal error: can't update LAME-tag frame!</i>
+      </li>
+    </ul>
+  </li>
+</ul>
+<h3>LAME 3.99 beta 0&nbsp; &nbsp;not officially released</h3>
+<ul>
+  <li>Josep Maria Antol&iacute;n Segura
+    <ul>
+      <li>Documentation work
+      </li>
+    </ul>
+  </li>
+  <li>Rog&eacute;rio Brito
+    <ul>
+      <li>Improve Debian packaging.
+	<ul>
+	  <li>Include suggestions made by Fabian Greffrath</li>
+	  <li>Update version of the Debian package to reflect that it is taken from CVS.</li>
+	  <li>Get rid of a transitional package</li>
+	  <li>Much more to come...</li>
+	</ul>
+      <li>Minor fix to validate the history file correctly</li>
+    </ul>
+  </li>
+
+  <li>Robert Hegemann
+    <ul>
+      <li>Porting of LAME <b>mp3rtp</b> program to Windows platform
+      </li>
+      <li>Fix: <font color="#ff0000">for free format mp3 above 320 kbps, the maximum allowed bits was limited too far.</font>
+      </li>
+      <li>Changed behaviour: LAME replaces common suffixes by MP3/WAV when no output filename was given. For example, a simple <tt>lame x.wav</tt> will create output file <tt>x.mp3</tt>
+      </li>
+      <li>UNICODE support on Windows OS, file names and ID3v2 tags;
+       related: Bugtracker item <i>[ 3052230 ] Lame.exe can't find files with non-ASCII names</i>
+      </li>
+      <li>Added  support for WAVE FORMAT IEEE FLOAT input files
+      </li>
+      <li>New switch <b>--swap-channel</b> added, see tracker item <i>[ 1118412 ] RFE: option to swap L and R channels</i>
+      </li>
+      <li>New switches <b>-m l</b> and <b>-m r</b> to select either left or right channel for mono encoding.
+      </li>
+      <li>Feature request item <i>[ 3134258 ] Allow larger images with LAME (>128KB)</i>
+      </li>
+      <li>Fix for Bugtracker item <i>[ 2962223 ] Encoder delay and padding values ignored when re-encoding</i>
+      </li>
+      <li>Fix for Bugtracker item <i>[ 2986823 ] Error when building Lame with NASM support -still exists</i>
+      </li>
+      <li>Fix for Bugtracker item <i>[ 3125235 ] make -f Makefile.mingw32 fails</i>
+      </li>
+      <li>Fix for Bugtracker item <i>[ 3021935 ] ID3 tag TXXX cannot be used more than once</i>
+      </li>
+      <li>Fix for Bugtracker item <i>[ 3025801 ] gain_analysis.h needs int constants</i>
+      </li>
+      <li>Fix for Bugtracker item <i>[ 3277412 ] Segmentation fault at layer2.c:105 with --decode</i>
+      </li>
+      <li>Changes in new VBR code:
+      	<ul>
+      	  <li><font color="#ff0000">tuning on PSY model</font></li>
+      	  <li><font color="#770000">tuning on VBR scale and resulting bitrates</font></li>
+      	  <li><font color="#ff0000">Minor bug fix for sfb21 encoding</font></li>
+      	</ul>
+      </li>
+      <li><font color="#ff0000">All encoding modes use the PSY model from new VBR code, addresses Bugtracker item <i>[ 3187397 ] Strange compression behavior</i></font>
+      </li>
+      <li>Fix for a possible out of bounds array access in HIP decoder, addresses Bugtracker item <i>[ 3091776 ] crash at III_dequantize_sample</i>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<hr>
+<h3>LAME 3.98.4 &nbsp; &nbsp;March 22 2010</h3>
+<ul>
+  <li>Joseph Flynn
+    <ul>
+      <li>Improvements for LAME DirectShow filter:
+    <ul>
+      <li>Added support for the DirectShow IAMStreamConfig Interface to the LAME encoder filter output pin.
+      </li>
+      <li>Modified the DirectShow filter registration section so that the LAME Encoder filter is correctly registered in the Audio Compressors filter category. This will allow third-party encoding applications using the DirectShow System Device Enumerator Interface to correctly detect the LAME encoder when querying the Audio Compressors filter group.
+      </li>
+      <li>Modified the filter registration information so that the MP3 audio subtype is correctly reported as being supported on the encoder output pin. This will allow third-party encoding applications using the DirectShow IFilterMapper2 Interface to recognize that the LAME encoder supports MP3 output.
+      </li>
+      <li>Altered the Filter Merit Value that was being used when the filter was registered so that it is now using the standard DirectShow compressor filter merit value of MERIT_DO_NOT_USE (0x200000). Previously, the filter was being registered using a value of MERIT_SW_COMPRESSOR (0x100000), which was at a lower priority (i.e. worse priority) than MERIT_DO_NOT_USE. This prevented the LAME Encoder filter from being selected for use by some third-party encoding applications.
+      </li>
+      <li>Added code to calculate the frame length of the audio frames used for the nBlockSize element of the WAVEFORMATEX output structure. Previously this value was simply hard-coded to 1.
+      </li>
+    </ul>
+      </li>
+    </ul>
+  </li>
+
+  <li>Robert Hegemann
+    <ul>
+      <li><font color="#ff0000">Fix for Bugtracker item <i>[ 2973877 ] A problem regarding the new drain code</i></font>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h3>LAME 3.98.3 &nbsp; &nbsp;February 27 2010</h3>
+<ul>
+  <li>Rog&eacute;rio Brito:
+    <ul>
+      <li>Update the debian packaging for the new release.
+      </li>
+    </ul>
+  </li>
+  <li>Robert Hegemann
+    <ul>
+      <li>The <b>ignore-tag-errors</b> switch had no effect when embedding album art, fixed.</li>
+      <li>Library API change: lame_decode functions are now obsolete but still present, please use hip_decode instead.
+      The reason for this change is: lame_decode functions use a single global variable within the library
+      to store decoder setup, hip_decode functions don't.
+      The encoder now uses hip_decode internally and it is now possible to use <b>clipdetect</b>
+      feature while reencoding mp3 to mp3.
+      </li>
+      <li>Workaround for FFMPEG bug, which uses to call lame_encode_flush more than once in a loop.
+      </li>
+      <li>Windows: program icon and version info added (when building with VC9)
+      </li>
+      <li>Fix for Bugtracker item <i>[ 2688413 ] lib name problem in Microsoft Visual Studio 6</i>
+      </li>
+      <li>Fix for Bugtracker items <i>[ 2051870, 2423650, 2928684 ] several small documentation issues</i>
+      </li>
+      <li>Fix for Bugtracker item <i>[ 2723518 ] resampling in 3.98 and 3.99alpha</i>
+      </li>
+      <li>Fix for Bugtracker item <i>[ 2891879 ] Because of Windows API change, there was a problem with the <b>prority</b> switch.</i>
+      </li>
+      <li>Fix for Bugtracker item <i>[ 2893101 ] Access Violation in BladeMP3EncDLL if UNICODE was defined.</i>
+      </li>
+      <li>Fix for Bugtracker item <i>[ 2887359 ] Wrong length in ID3v2 tag when num_samples isn't set</i>
+      </li>
+      <li>Fix for Bugtracker item <i>[ 2872590 ] LameTAG: "Music length" missmatch in LAME 3.98</i>
+      </li>
+      <li>Fix for Bugtracker item <i>[ 2824296 ] wrong enc_padding value in LAME 3.99a and 3.98.3 (from CVS)</i>
+      </li>
+      <li><font color="#ff0000">Revisiting the FhG decoder problem (FhG V1.5 build 50, ships with MS Windows):
+      enabling the new-drain-code seems to solve that issue better, than restricting the buffer size (see below: 3.98 beta 1, May 16 2007).</font>
+      </li>
+      <li>Patch submitted by Bernhard Doebler, tracker item <i>[ 2807676 ] Error when building Lame with NASM support</i>
+      </li>
+      <li>Patch submitted by Mancuso Raffaele, tracker item <i>[ 2406420 ] compile lame_enc.dll under cygwin</i>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h3>LAME 3.98.2 &nbsp; &nbsp;September 22 2008</h3>
+<ul>
+  <li>Robert Hegemann
+    <ul>
+      <li>Fix for Bugtracker item <i>[ 2123206 ] lame 3.98.1 segfaults with -h</i>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h3>LAME 3.98.1 &nbsp; &nbsp;September 21 2008</h3>
+<ul>
+  <li>Rog&eacute;rio Brito:
+    <ul>
+      <li>More fixes for the abx tool for Unix systems:
+	<ul>
+	  <li>Plugged a memory leak.</li>
+	  <li>Fixed an endianness problem: users of big-endian machines
+	  can now do abx tests.</li>
+	</ul>
+      </li>
+      <li>Fixed history's HTML doctype</li>
+      <li>
+	Fixed history so that it <em>finally</em> validates
+	at <a href="http://validator.w3.org/">W3's validator</a>
+      </li>
+      <li>
+	Fixed compilation of frontend <code>mp3rtp.c</code>. Thanks to Kris Karas.
+	Bugtracker item <i>[ 2015432 ] mp3rtp missing uint16_t in lame 3.98</i>
+      </li>
+    </ul>
+  </li>
+  <li>Robert Hegemann:
+    <ul>
+    <li>Fix for Bugtracker item <i>[ 2031704 ] --id3v1-only didnt work in 3.98-final</i></li>
+    <li>Fix for Bugtracker item <i>[ 2022035 ] encoder_padding value and resampling</i></li>
+    <li>Fix for Bugtracker item <i>[ 2029282 ] Frequency filtering API broken in 3.98</i></li>
+    <li>Fix for Bugtracker item <i>[ 2039648 ] potential memory leak in parse_args() function in parse.c</i></li>
+    <li>Fix for some tagging issues:
+    <ul>
+    <li>Made search for ID3v1 genres more sloppy, abbrevations may match more often as some simple typos.
+        Examples:<ul><li>--tg "Alt. Rock" matches genre "Alternate Rock"</li>
+                 <li>--tg "acapela" matches genre "A Cappella"</li>
+                 </ul></li>
+    <li>New switch --pad-id3v2-size "n": adds ID3v2 tag with n padding bytes.</li>
+    </ul></li>
+    </ul>
+  </li>
+</ul>
+
+<hr>
+<h3>LAME 3.98 &nbsp; &nbsp;July 4 2008</h3>
+<ul>
+  <li>Anton Sergunov:
+    <ul>
+      <li>Frontend DirectShow: enabling LAME dshow filter to connect to "File Writer Filter".
+      </li>
+    </ul>
+  </li>
+  <li>Rog&eacute;rio Brito:
+    <ul>
+      <li>Updates to the Debian Packaging</li>
+      <li>Fixes to the abx tool for Unix systems (so that more people
+      can evaluate LAME's compression against the original files)</li>
+    </ul>
+  </li>
+  <li>Alexander Leidinger:
+    <ul>
+      <li>explicitely link the math lib to the lame lib</li>
+      <li>add switch to disable the use of the compaq optimized math lib</li>
+    </ul>
+  </li>
+</ul>
+
+<h3>LAME 3.98 beta 8&nbsp; &nbsp;April 13 2008</h3>
+<ul>
+  <li>Robert Hegemann:
+    <ul>
+      <li>LAME now accepts a floating point value in the range [0,...,10[ as VBR quality setting, like <b>-V5.678</b>
+      </li>
+      <li>Found and fixed some suspicious code in additive masking calculation for VBR-NEW
+      </li>
+      <li>bug-fix:<font color="#ff0000">experimental code was defaulted by accident for VBR-NEW</font>
+      </li>
+      <li>fix for some endianess problem on big-endian machines
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h3>LAME 3.98 beta 7&nbsp; &nbsp;April 6 2008</h3>
+
+<ul>
+  <li>Robert Hegemann:
+    <ul>
+      <li>libmp3lame API: allow frontends to separately retrieve LAME/Xing and ID3 data, because the old library automatism
+          makes it impossible to make fully buffered encodes.
+      </li>
+      <li>libmp3lame API: added some experimental unicode ID3 tagging code.
+      </li>
+      <li>frontends: write itself final ID3 tags and LAME/Xing header frame
+      </li>
+      <li>lame_enc.dll: writes itself final LAME/Xing header frame
+      </li>
+      <li>Latest changes to the new VBR psymodel:
+        <ul>
+          <li>uses a different spreading function
+          </li>
+          <li><font color="#ff0000">bug-fix for out-of-bounds array access (program stack corruption possible)</font>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h3>LAME 3.98 beta 6&nbsp; &nbsp;December 16 2007</h3>
+
+<ul>
+  <li>Robert Hegemann:
+    <ul>
+
+      <li>Feature request <i>[ 1811483 ] WAVE_FORMAT_EXTENSIBLE support (PCM)</i>
+      </li>
+
+      <li><font color="#ff0000">Fix for some rare scalefactor selection issue the newer vbr code had at low compression levels
+      </font></li>
+
+      <li>Fix for Bugtracker item<i>[ 1813496 ] AIFF parsing bug</i>
+      </li>
+
+      <li>Latest changes to the new VBR code:
+      <ul>
+
+      <li><font color="#3366ff">it now has its own psy model, a derivation from NSPSY.</font>
+      </li>
+
+      <li><font color="#ff0000">some more tuning has been done for this new psy model.</font>
+        Many thanks to Horst Albrecht and Myles Thaiss.
+      </li>
+
+      <li><font color="#ff0000">the "out-of-bits" strategy is reworked</font>
+      </li>
+
+      </ul>
+
+      <li><font color="#ff0000">It was possible, that the "interchannel masking effects feature"
+        was used by the dual-channel-mode for bi-lingual encodings too. It was meant to work
+        on stereo L/R channels only.</font>
+      </li>
+
+    </ul>
+  </li>
+</ul>
+
+<h3>LAME 3.98 beta 5&nbsp; &nbsp;August 12 2007</h3>
+
+<ul>
+
+  <li>Jonathan Stott:
+
+    <ul>
+
+      <li>Bug tracker items: <i>[ 1590693 ] ID3v2 tag not writing, [ 1636267 ] ID3v2 tags overwritten</i><br>
+      If the output file is opened 'write-only', then LAME can't update the LAME tag.
+      In this case LAME silently overwrote the first bytes of the file and an
+      optional ID3v2 tag disappeared. Now an error message will be printed and
+      no data is written in this case.
+      </li>
+
+    </ul>
+
+  </li>
+
+  <li>Robert Hegemann:
+    <ul>
+
+        <li>Fix for Bugtracker item <i>[ 1719593 ] Track numbers > 255 not allowed even with --id3v2-only</i>
+
+        <li>Fix for Bugtracker item <i>[ 1742623 ] fail(lame --mp3input -m m -b 128 --resample 8 *.mp3 **.mp3)</i><br>
+        The problem here was, the input files are MPEG-1 Layer2 files named as MP3s. Even if you leave out
+        the --mp3input switch LAME tried to decode the input files as Layer3 files because of the file name
+        extension and because it found some valid looking Layer3 synchronization header.
+        The fixed LAME version does not assume the file name extension is always correct and treats the files
+        depending on the first found MPEG sync word. The files in question are now correctly detected as
+        Layer2 files and transcoding does succeed.
+        </li>
+
+        <li>Fix for Bugtracker item <i>[ 1445175 ] Input being stdin fails in Windows on WAV files</i><br>
+        The problem here was, seeking on pipes shows some different behaviour depending on C-Library
+        implementations. The workaround tries to detect it's working on a pipe and doing some
+        reading instead of seeking in that case.
+        </li>
+
+        <li>Fixing some memory leak in the 'lame_enc.dll'.
+        </li>
+
+        <li>Fix for Bugtracker items <i>[ 1160757, 1160741 ] --little-endian / --big-endian not working</i><br>
+        These switches where originally intended to be used together with Libsndfile only.
+        </li>
+
+        <li>Fix for Bugtracker item <i>[ 1746336 ] Incorrect Bitrate with ABR und --resample, LAME 3.98b4</i><br>
+        Some earlier bug-fix had some typo. As a result, when adding a '--resample 123' switch,
+        the average bitrate rised upto maximum bitrate.
+        </li>
+
+    </ul>
+  </li>
+
+</ul>
+
+<h3>LAME 3.98 beta 4&nbsp; &nbsp;June 23 2007</h3>
+
+<ul>
+
+  <li>Dennis Lambe Jr: Added support for total track count (id3v2) in the frontend
+  </li>
+
+  <li>Nyaochi:
+    <ul>
+
+      <li>Ability to set user-defined ID3v2.3 frame</li>
+
+      <li>Ability to include albumArt in ID3v2.3 tag</li>
+
+    </ul>
+
+  </li>
+
+  <li>Robert Hegemann:
+    <ul>
+
+      <li>Bugfix: the "play length in ms", which is stored in the ID3v2 tag TLEN, was not correctly computed.
+              ��￾�z{���q�^￿��������B6���6fc#���r6���R �F�&W6��BFFVB��7��VW2d%"g&�W��F�R&�G&FRGW&���fW'�V�FR76vW2��7��&�W'B�vV����f�C���ࠢ�����B6���6fc#�Wrd%"VƗG��6WGF��g&�&�W'B�VvV����7��B�2&6VB�F�R�FVF�@�F�7F�F��B�vW"&�B&FW26��2v�6RF��B��v�W"&�G&FW2���6�F�R��VBF�7F�F���d%"VƗG�6WGF����2&��F���F�F�P�&�G&FR��7�&V6W6R�F��2�FVfV�֖�V�&�G&FR�2�p�3&�'2���C���ࠢ�����B6���6fc#��W&���7V&&�6��v��6�RV�&�Bv�F�բ���C���ࠢ����r"�"�F��f�&r6���WBf��2��7�v�F������v���BF��g6VV���w2���f�vb��fb�VFW'2��F�R��WBf�����ࠢ���'Vrf��W2���7��g&��Ǘ�W"�f�f�Wv��g&�2� �V��F�Rf�����ࠢ���'Vrf��VBF���6WGF��F�R6�Ɩ�&FR�&r6Ц��WBf��2���ࠣ�V���ƃ3���2�&WFf�7��Vǒ������3ࠣ�������'Vr��vWE�VF��2f��VB��7�Ɩ'6�f��w&W'0�v���B6����֖wVV�&Wf��f�7�&�&�wVW���Ɠࠢ����2fW&&W"f��6�RV��Ɨ�VBf&�&�2�6�P�v�W&BW�G&�W26�WFF��2��f��W%�V&&���rf��VB��7��F��2v26W6��6VrfV�2�6�R�6���2���ࠣ�V���ƃ3���2��&WFf�7��Vǒ������3ࠣ���������B6���6fc#��2f�7�&�W'@��VvV����VF�Fǒf��'Vr��F�R�rf�7���Bբ�F����V���F��6�R��7�6���Sv2�B&WGW&�rF���R��6�����FW&V�g&�2vW&R'Vvw����C���ࠣ�V���ƃ3���2��&WFf�7��Vǒr�����3ࠣ���������B6���6fc#��7�6��6�7F�0�'Vrf��W2��7�F����F�66�W&VB'Vr���Ts#�f�6��@�&�6�2�F�R6�R77V�2C"'F�F��&�2��7��Ts6�WF��0��2�72��Ts"6��fR�&R��7����Ts�F��2'Vrv���@��fRVffV7FVBF�R�GWB�b��"6���"���Ɨ�W27FF�2f&�&�0�F��7&VF����7����Ts"�B�G2F�'&��B�b���0�66W72W'&�2�f�����F�W&Rv2&V�FVB'Vr���Ts�Ts"�6��@�f����&�6�2v�W&RF�RV�&w�&�Rb���v2�FFVBF�'F�F��&���F�R�vW7Bg&WVV�'F�F��&���f�C���ࠢ�����B6���6fc#��Rբ�F���v'&�V��&�f�v�w2�FV�W6��F��V���F����6RF�6��6R&WGvVV�Gv�V���F��2v�F�F�R6�f�R�&�W""��2�rF�P�FVfV���7��&VƖWfRF��2�V�2&V�fRF�RG&����6���द�2FW7G6�v���b��7�F�RVƗG��FW7G6�v���b��FW7G6�v���b&R�r&WGFW"F������vWGF��6�6W"F�f�r���C���ࠢ���'Vrf��W2��g&�f��6��6��f�F���Ɩ���FR��&V�&�6�2"��Ɠࠢ���F6�W2F���&�R�GVƗ�F����7��&V�&�6�2"��Ɠࠣ�V���ƃ3���2�v&WFf�7��Vǒ�����3ࠣ�������7V'7F���6�R6��F�&G2v����������&P��GV�"���ࠣ�V���ƃ3���2�f&WFf�7��Vǒ�����3ࠣ���������B6���6fc#�WrGV�w2�v����7v�F6�����&WGFW"&�B��F��&6VB�R��7����f���7���&�W2&��FW7G6�v���b�FW7G6�v���b����C���ࠢ�����B6���6fc#�Vr��֖B��FP�V���F��v�V�6�FR6��V�v2�W&�f��VB��7���W'Bf&W"��f�C���ࠢ���&V�fVB6�RW�G&�W26�WFF��2���7���&�W'@��VvV����Ɠࠢ����&RFWF��BF�֖�7FGW2������F����'2F�7��ࢅ6�&���2��W&6V�vR���6F��6�&B6�W'6�����ࠢ�����B6���333cffb#�����V&&���6���S����S"7VVGW2��7�V���U��7VVGW �6���&R6�v��6����t��FV�7�7FV���֖�R6�V���f�C���ࠢ�����B6���333cffb#�WGFW"����wVW70�f�d%"&�G&FR��7�6���7VVBWd%"V������7���v'&�V�&�f�v���f�C���ࠢ����&RGf�VB�b�VFW"'6����7�f��W2'Vw0����f��6Ɩ6���f�'7Bg&���&�W'B�vV����Ɠࠢ���6�&V7Bf��6��R�F��g&�6�WFF��v�V�W6���Ĕ%4�d���&V�&�6�2"��Ɠࠢ���6Ɩ6����7Bg&��'VffW&��&��Ғv�V�W6���Ɩ'6�f��f��VB���ࠢ���VF����6�R�W&�V�B��7�F�W&R�2�r�V���VF������W&f6RF�Ɩ'6�f���F�R��'V����vb��f`�&�F��2��7��VF����6�R�6Ɨ�VBF�vWE�VF��2���ࠣ�V���ƃ3���2�V&WF��3ࠣ�������F��2����6���&���f��VBf���V旂���7���&V�$�6�2"��Ɠࠢ���f��VBV��F�Ɨ�VBU��v�V�W6��f7B�FR��7���&V�$�6�2"��Ɠࠣ�V���ƃ3���2�2f�7��V�#B�����3ࠣ�������F6�W2f�&T�g&�vW'F��f�&F��V��Ɠࠢ�����Vf�����f���v'B�f�7��g&�F���r����ࠢ���7FGW2F�7���r&6VB�v�6�6�F����B7RF�����ࠢ����������W"��FW2Gv�6R2�6���'�0��VFVB���V���Ɠࠣ�V���ƃ3�2�'&S���3ࠣ�������WFFVB$�DTD�6�RF����&V6V�6��W2��W'@�f&W"����ࠢ���'Vrf��VB��'6���F��2v�V��BW6��uD���W'@�f&W"����ࠢ�����B6���6fc#�Ts"��W"���7�6��6�7F�72�rv�������C���ࠢ�����B6���333cffb#�&�VB�Vff������6�&�2�G&��F�2��Rf7FW"���7��F�B��r���P�f��2F�W6R��&�V��2f�7���v�F�gV�VƗG��rV��W0�f7FW"F��&V�F���ג��#cb���C���ࠢ���f��VBF��F�7��v�V�V����F�W2�&RF��c �֖�FW2���ࠣ�V���ƃ3�2�'&S���3ࠣ���������B6���6fc#�Wr��&Vc�w7�6����FW&V��F�#��B��FR7FW&V���&�FW&����7���v��W6R֖B��FR7FW&V��ǒv�V�F�P�F�ffW&V�R&WGvVV��f��"�6���F�&W6��G2�fW&vVB�W"��66�f7F�2��2�72F�V�VF"��7���6WfW&�FW7B6��2�@�F�2fW'�v�B��֖֖6���F�Rf�rV��W"���C���ࠢ�����B6���6fc#�Vr��֖B��FR7FW&V���VC�f�7���WV�V�f&�F���֖Bf��6�FR6��V��66�f7F�2F�6&�B��7�&V6W6R�F�Rv��FW%���0�7W'&V�ǒ6�VB�v�V�V����֖B��FR6�ff�6�WF�W6���gB��v�@�F�&W6��G2����fRF�f'�F�R66�f7F�26�����6ǒ���C���ࠢ�����B6���6fc#�Vr��6�FR��BV�&w��&F��6�V�F��f��VB��F��F�&�W'B�VvV����f�C���ࠢ���FVfV��FR�27FW&V���B�7FW&V��b&�G&FR�26��V�2�&�'2���v�W"��7�FW&�Wf���f�'7B�FVB�BF�Bf�p�6VV�F�F���Bc�'2�F�V�"V��W"�26�v�B�BF�6�B�V@��7FW&V�G&�6�2�6��R���2�B2v�B2f�r���v�rF�6��ЧF�B�&�'2���26�v�B�BF��wB�VB�7FW&V�G&�6�2��F�W2�@��2F�6&�B'�FVfV����ࠢ���tb�VFW"'6��f�&�r�����6���2��WF�F�0�FWFV7F���&�r�����6���2��7��F��F��7��6�v&�f��6��&�6��fVƖs�&WB����ࠢ���FFVBSb6��FV��F�7����v�F�f�r���ࠢ����7��g&��Ǘ�W"�6��r����Ts"7G&V����ࠣ�V���ƃ3�2�'&Ss��3ࠣ��������Ts"��W"����rv����f�7��vW"&�B&FW0��F��F���'2��2�&R6�Ɩ�g&WVV��W3�f�7�c�##S��#C���VƗG��2�"�F�R7���V�F�2�B�WBv��v�F�F�W6P�6�Ɩ�g&WVV��W2���ࠢ���f��VB$U%$���FW%������Vfe��G2f���'Vp�v�V�W6��d%"���ࠢ���&6��6�67&�G2F�'V��������f��2�p����FVB��7��g&�&�W'B�VvV���vW&�&BvW7&W7V7F�fVǒ��Ɠࠢ���'Vrf����V����F��2f���W"f��2g&�f�7����&��'F���V6�Wf'&���Ɠࠢ����WB�F�W"6VvfV���F�Rg&��Ǘ�W"f��VB���ࠢ����4�7���V�&�B��F��&�F��2&V�fVB��7��F��2��VB��Vg&���F�&R�FR�6�6���"���7B�F�P�6�Ɩ6FVB'VffW&���2�rv�R�WfV�V���v��Ɩ�RF�RV�����V���F�&R7F���Ɩ'&'����ࠣ�V���ƃ3�2�'&Sc��3ࠣ���������B6���6fc#�WGFW"d% �GV�r��7�f��֖�V�&�G&FRv�F�F�7F�F���72F��F�P���2�����f�7�֖�V�&�B&FR�2���VB�g&�2v�F��6��B&�6�2�v�W&RF�R�7W&VBF�7F�F��6��B&P�G'W7FVB���7�f�7�֖�V�g&�&�G&FR6�&R7V6�f�V@�v�F���FVfV��F�'2���C���ࠢ�����&Vc��GG��wwr禗���R�tVW&��B��'6�f��#��%4�d����W�B��7�v�F�Ɩ'6�f�����6�V��R��B�6���f��G2��7��W'Bf&W"F�BF�Rv��f�F��2����F���vWGF��Ɩ'6�f��'V���V�W"v��"���ࠢ���5$26�V6�7V��rv����f�7�f�7��F��F���W2�W&����Ɠࠢ���g&��Ǘ�W"v���rv��v�F����2f��3�Ɠࠢ�����B6���333cffb#��R6�RGvVV�2g&����V���f�C���ࠢ�����B6���333cffb#������Ɩ����f��W2�7VVGW2g&��2fW&&W"���C���ࠢ�����B6���333cffb#�7FW �&��6V&6��FW6��Rg&��V��V�����C���ࠢ�����B6���333cffb#�7FW"V���R��g&��֖�R6�V��f�C���ࠢ�����B6���333cffb#�7FW �V���U����g&�6�&�2�G&��F�2��7��'���r&V�fV@�6��RF��2�F���2�r�'�FVfV����C���ࠢ���f��VB�b�VFW"'6��g&��2fW&&W"���ࠢ������d%"g&�����VFW"6�Rg&��W'@�f&W"��7�f�7�%���"�$��2�""V�VFFVB��f�'7@�g&����ࠢ�����B6���6fc#�Vr��d%"&�@���F��&6VB�&�W""f�Rf��VB���C���ࠣ�V���ƃ3���2�f�7��V�2�����3ࠣ���������B�v&�w2�����rf��VBf�7��F���F���V����ࠢ����&R6�����&�V��2g&�v'&�V�&�f�v��v'&V�������ࠢ�����B6���6fc#�%"f�7���f&�&�&�B&FR���7�f�7���&V6W2&�B&FRf�6��@�&�6�2�f�g&�2v�W&RF�R��W"�&�26�F��rVF�&��F�7F�F���2w&VFW"F��v�fV�f�R��7��6�GV�r�VG0�F�&RF�R���C���ࠢ���F6�F�&V�fR�Fₒ6�2g&���2G&���Ɠࠣ�V���ƃ3���2���3�����3ࠣ���������B6���333cffb#�7B�FP����f�7�F�6&�27�6��6�7F�2�FV�f�&V�F��V�������FW"�6���2��7�F��F��W&���V�v��f�'7B6V�F6��f�F��2���C���ࠢ�����B6���6fc#�Wr&�B&W6W'f��W6vR66�V�F�66��FFRF�R�r&R�6��FWFV7F��f���2���C���ࠢ�����B6���6fc#�V�r�u2��T�%�u2&R�6��f���2'�v'&�V�&�f�v��ח6V���7��F�W�v��w&VBf�7��r�'�FVfV����C���ࠢ������7FW&V�f�6R&�6�G�W2f��gBf��&�v�@�6��V�F�&R�FV��6�f�7�f�r6VV�F�F�F��2��7��@�6�&RF�6&�Bv�F�"�"���ࠢ���F6�W2F�6����7�V�W"v��"�F��F��W'@�f&W"����ࠢ�����B6���333cffb#���6W&6��FW6��P�Ɩ֗FVBF�V���F��7FW6��R�f�7��F�&�v�CR���C���ࠢ�����B6���6fc#�WFW%����f�7��v���rf'�֖Bf��6�FR66�f7F�2��WV�V�ǒ��7��6��BF�&WGFW"V���F��2�'WB�B�26�vW"�Gv�6R2�琧V���F��2F���B���7�'V���v�F�"�b"F�2�B�V@�F��2�v��'V�BF�R�B7VVC�f�C���ࠢ�����B6���6fc#�Vr����W%�� �v����V���F��2�&vW"F����VB��7����&�V6VB���2�B��rf��VB���C���ࠢ���WFFVB�D�F�V��F��g&�v'&�V�&�f�v����ࠢ���V旂f�7���vRg&�v����66�V�W"���ࠢ�����B6���6fc#�V���5��'Vp�f��VB��7��F��F�&fV��V&&W'B��V6�W"WF������C���ࠢ�����B6���333cffb#�V���F��7VV@���&�V��2g&�6��'2�G&��F�2���C���ࠢ�����B6���6fc#��V�6�&���V���F��2v�F�F�R6���W"�&�2v�F�VF�&�F�7F�F����W6RF�R�Rv�F�F�R�&vW7B66�f7F�2��BF�Rf�'7B�R�FW%�� ��V�BF�f�����C���ࠢ�����&�VBFVf��F���&W7BV���F��v�V�W6�����f7B�FR����ࠢ���7V&&�6�6�R�rv������7�'WB����F��F���6R7V&&�6�v���WB���ࠢ���Ɩ���r6VvfV�2�f�F���@�W�6WF��2��7�6���&WfV��g&�&V�6��&��&�W2F�@�7&6����W"�W&F��7�7FV����ࠣ�V���ƃ3���2�B��#"�����3ࠣ�������&VƖ֖�'�F�V��F��g&�v'&�V�&�f�v����ࠢ�����B6���333cffb#�v���B�fP�F��v�B�Bv2�6�&��'WB�rF�W&R&RWfV��&R7VVB��&�V��0�g&�6�&�2�G&��F�2f�7�&V�fVB�RdeBv�V�W6����@�7FW&V������&�V��2��������C���ࠢ���$f�R"��FW&V��FR&V��B$f�6R"��FW&V�6��R�@�f�6W2֖B��FR7FW&V���g&�2��7�f�6�R�6�2F��2�0�6�BF�&R&���'WBf��7B�6�2�FR�2&�&ǒ&WGFW"F���RFVfV��7FW&V�&V6W6R�BW6W27V6�Ɨ�VB֖B��FR6��V���6���F�&W6��G2���ࠢ���6��'Vw2��f�6R��FW&V��FRf��VB���ࠢ���6���f��W2g&��F��6Ɩ�W&�����ࠢ�����B6���6fc#��R�rW�W&�����&R�6��FWFV7F��f���2���7���6�fFVbu2�6�fFVbT�%�u2��&���b'�FVfV���7�F��F�v'&�V�&�f�v���&P��FW&�VW2��f�C���ࠢ���6WfW&�'Vw2��F�R7�����FFF�7��VB'��7��F�P�g&��Ǘ�W"�vW&Rf��VB���ࠢ�����v��ւ��F��FFVB��7�F��2GW&��F���0���W7B�R6�f"�F�B6���6��&WGFW"'WB6�rF�������ࠣ�V���ƃ3��2�2��������3ࠣ���������B6���333cffb#�7FW"�#R�f���6��"deB�F��F�6�&�2�G&��F�2f�7���GG��wwr�V��F�W2���W6V&6�G&������gE�V�'�����f�C���ࠢ����G26��Bv��2v�F�d2���F��F�v'&�V�&�f�v���wwr�7FV6��&r��Ɠࠢ����72�&�VB&��v���'�FVfV�f�7��F��F�'&�V�&�f�v��wwr�7FV6��&r��Ɠࠢ���6��r&R6���B���&�FTV�6�F�&����f�7�f�7��F��F��7��W'Bf&W"�4FW�WF����Ɠࠢ���F6�W2f�'6����FR"�7FF��7FF�Bf�7���F��F��'2�v���V'&�wG6V���ࠢ�����B6���6fc#���VB&&R'Vs��b�����6��26�v�6�VB&WGvVV�Gv�6��E��6�2��B�7B&R6��V@�F�6��E��6��'WBF�R6��E��6�&F���fR�B&VV�6�WFVB��77����7��r��26�WFR6��E��6�&F���W7B��66R���C���ࠢ�����B6���6fc#���VB'Vrv�F������V���R7FW6��Rv�V���6�ff�6�V�2&R�W&�f�7��F���F��'F��vVv��W"����C���ࠢ���'Vrf��VB���7�F�7���VF�&�F�7F�F�����ࠢ�����&�VB7FGW2F�7���F��F��W&���V��Ɠࠣ�V���ƃ3���2�"��"�����3ࠣ���������B6���6fc#���W"6��W6P���FW&V�WfV��b6��V��&�6�G�W2vW&RF�ffW&V���7���F��F���&f���f�C���ࠢ�����B6���6fc#�FFVBֲ�F��F��6&�F�Rb���7WF�bB#��'2��7�F��27WF�b�2�fW �W6VBB��v�W"&�G&FW2��F��F���&f���f�C���ࠢ�����B6���6fc#���f�VBR&�@���F��f���F���R6V�RB&�B&FW2��W"F��#��'2���C���ࠢ���f��VB�������Ɨ�F��&���v��6�6��VBWV�W �g&VT%4B��7��F��F�v'&V�F�����Ɠࠣ�V���ƃ3�#��2�������#���3ࠣ��������������R��&V6VBF�3f�7��F��F�֖�P�������Ɠࠢ���F6�F���6VV�2���WBf���F��F�66�B��W���Ɠࠢ���f��W2f����FW2�F��F�WfW'��Rv���FVBF��0��B��Ɠࠢ����W&f�r��6���S"f��VC�Ɠࠢ���&�B&W6W'f��W&f�rv�V�V�����G2�g&�2v�F����W&�f�7��F��F���g&���W"��Ɠࠣ�V���Ƈ#ࠣƃ3��2��������3ࠣ�������f�B6���6fc#�FFVBu5�4���FWfV�V@�'��&�F��"��f�C���ࠢ�����B6���3#�FFVB�7��FWfV�V@�'��&�F��"��f�C���ࠢ������r�����B'��&�F��#�Ɠࠣ�V���ƃ3��V�W"������3�V������fW'6��"�b&V�6VC�Ɠࠢ���SRf7FW"f��W%�V&&���&�F����V��R��6�G&�'WFVB'���2G&����ࠣ�V���ƃ3��V�W""�����3�V������fW'6��"�R&V�6VB���ࠢ����r6���Ɩ�7v�F6����#�WF�&W6��27FW&V���WBf��F������ࠢ����r6���Ɩ�7v�F6���#�#�&W6��0�g&�CB����F�3"����F��27v�F6�F�6�Bv��&V��vV��fW'��F���6�����GWBf��2��2F�F�v�F�F�Rv��F�F�R&W6�Ɩ��&�&Ǖ���ࠢ���&���F�W6RvW&RWB���F�R�4�6�R��F�RV��R��f����&R6��ǒF�ffW&V�v�2�f����F�R��WB'VffW'2g&��f�����ࠣ�V���ƃ3�7F�W"3�����3�V������fW'6��"�B&V�6VC�Ɠࠢ���f��VB��'������6�6��2�f���%�����Ɠࠢ���FFVB�r6���Ɩ�7v�F6��ׂ�F�f�6R7v����'�FR�FW#�Ɠࠢ���6��BW��'�&�F��2���7����F�R��������g&VR��&�F��2v�W&R6��VB6�F�B�Bv2�ǒF�RƓ��S�����BWfW'�6���F��F�R&�F��v26�VB���ࠢ���FFVB6���F��7v�F6��D��"F�B���FW2��F�֖�����Bw27v�F6�f�F�RF��&V��V���6�R��W"V����fRFW7FVB�F�V�"7�7FV�F�֖�6�R�2FV�V��F�F�F�ffW&V��F���2�F�ffW&V��Ff�����ࠣ�V���ƃ3�7F�W"������3�V������fW'6��"�"&V�6VB���ࠢ���f��VBW'Vs��4�f��2vW&R&V��&VB2tb���ࠢ�����VBv�F�F�R����&�F��F�f��7&6�V�W �֖v���W7B��F��Gv�6R2�6���'�2�VFVB��֖v�B6VR�`�vR6�F���F�v�F��BF��2&�F������f�GV������2v�W&RF�W��&R�VFVB��FVC�Ɠࠢ���WB��V��2VƗG�7v�F6�&6���F��2&VGV6W0�VƗG�f�F�Rr�f�7�f����fwC�r7v�F6��gV�7VVGWv��6��0��7Fǒ�&�W72�b��w&R�B6�6W&�Bv�F�VƗG����ࠢ���6��Ɩ�v�F�֖v�62v��2f���Ɠࠣ�V���ƃ3�7F�W"b�����3�V������fW'6��"�&V�6VB�W6W"��WB�WGWB�2&VV�6��@�W&�B�tbf��&VF���2F�W&R��fW'�'VF���'�6V�R�RF�P�&�&�v��&V6�旦RF�R�VFW"�6���B�'WB�B&VB�B�F�Rt`�f���277V�BF�&Rf&�B7FW&V�CB�������ࠣ�V���ƃ3�7F�W"b�����3�V������fW'6��"�&V�6VBv�F��F&�2�r����FVB����RW�R�F��F���'2�v���V'&�wG6V�����ࠣ�V���ƃ3�7F�W"B�����3ࠣ��������&W7�6RF�6�R6�6W&�&�BF�RVƗG��F�RV��W"����fR&V'V��F�RV��W"g&�67&F6��6&VgV��6�&VB�GW@�B�7FvW2v�F�F�R�GWB�F�RV���f�VB�4�V��W"��Ɠ������&Vc��GG��wwr��WB�R�tW����V�������B��#�fW'6��"�������2'V��g&�F�R�4�6�&6R6�R�F�7C��������FW2�F�f�6F��2g&�ח6V��F�R���Vff�B�F�P��GWBf��g&���c"��2���FV��6���F�F�R�GWB��F�R�4�V��W"f�גFW7Bf���6��R�F��B�fR�V2�F������gBF�R�4��dbf��&VFW"��F�R6�R��F�B�B����FP�tbf��&VFW"��Ɠ����FFVB6V7F������&Vc��GG��wwr��WB�R�tW����V����VƗG���#�VƗG�����Ɠ�����ƃ3��F�W"�����3�V�����FFVBvV"vR�&V�6VB��c��Ɠ�����Ƈ#ࠣƃ3�F�6WFV�W"�����3�������F�R���6�&6R6�R����V�����F6�VBF�R��&Vc��GG��wwrㆇ����ㆇ���6�&6P�6�P��Ɠ����CRRf7FW"F����v���6�&6R��גg&VV'6Bcb�������ࠖ��7VBWF�R�7B��V���R��gV�F��2��5DB����5DC"���EТ�Ɠ����"�7VBWF�Rf��W%�V&&�&�F��W6����FW����FfV�&C�#�2v��g&��6�6���d��5EТ�Ɠ����"�֖�"6���v����V&&��t��5C%�������"�6��BWfWr&�G2���7���&W�6VB7'6P���G&�����ǒv�F���6�f�wW&VBV��Ɩ��5�E�������2��֖v�ǒ�FFVB��F�R6�deBf�����&6VB���6�&6W2g&������&�6�FW#�#����FW��FfV�&C�#�������B�&r6�7W�B&6���������R�WB��'�FR�&FW&��7v�F6�f�&r4�&VF����W7@����66R��Ɠ����b�&Wv��VBF�Rv��RfgB�f���fgB�r�RP��f7FW"�������r�F����rfgB&�F���W���G2f7BF�BF��2�2��&V�fwC�6���fgB�&�BGv�6R2f7B2&Wf��2f7FW7BfgB��ࠖ����2fgB&�F���2f7FW"F��F�R6��R�������Ɠ�������������ࠒ�rV��W2g&�7FF��W6Rr�2F�R��WBf�����F����F���&BF�&VGC�#ࠒ�Ɠࠒ��ࠒv��VB�BF�BF�R#G�BdeB�ǒWfW"W6W2F�Rf�'7B`����f�W2��F�Rf�'7BCcRV�&w�f�W2�6fW2'V�����6�V�F��2ࠒ�Ɠࠒ��ࠒFFVB7VVB��VƗG�7v�F6��7VVB�2��&V6VB'W@��VƗG��2FV7&V6VBƓ�Ɩv�FǓ���גV'2&R&BV�Vv����BF�&R&�F��F�6RF�RF�ffW&V�R��VƗG�B�p��6WGF��2���6WGF��r�r��&�W27VVB'�&�BR�r���r��&�W27VVB'�&�B#bR�V�F���גFW7BG&6���v�2g&�2�BFVfV�r�r�F��'2�B���F����F����V����f�F��2F�ࠒ�Ɠࠓ�V���Ɠ���ࠖӒ�f��VB�W'&����7�������5���2�W'w&�GFV�v�F������&V7BFF�FFVB�rf&�&�����5���F�f����F��2�F��v��F����V������Ɠ���ࠖ��F��F�b6V6�G2'�6V�7F��fWr�&R6��� ���F��2���FFVB�#��gV�F��������F�7VVBW ���WfW"6�6Ɩv�Fǒ�6�2F���"������Ɠࠢ����������ࠒ�7VVGW2��W7B6��BW6�R&�G2�F�R6�Rࠒ�Ɠ���ࠒ6��VB�f��"&�����F�v�&��f��B�F����F���FVff��WW6W#�#�f���2�V��W&Rࠒ�Ɠ���ࠒ6��VB6�R2��7G��6���2F��&��26���2�ࠒ�Vff��0���Ɠ���ࠒ&V�fVBF�R7v&�rg&�7��F���Bv2vWGF������r����Ɠ���ࠒ&V�fVB&VfW&V�R��&�G7G&V�2F������2F�W&R��7�7FV��gBv�W&R�����6�B&VV�7WW&6VFVB'���7FFƖ"����Ɠࠓ�V���Ɠ��V������&�W73�������ࠖג5�B�6�f�F�R7&VF��gV�F��2�2�ǒfƖBf���CB�����6���&V��WB��&�bg&W�CB���� ��7v�F6�f��B�6�V�R֖v�Bv�F�W�FV�F�R7VVGWf���C��3"�����Ɠ���ࠕWGF������V��2V����B7VVGW��Ɠ��V���Ɠ�����Ƈ#�6V�W#����&Vc��GG��fƖFF��2�&r��V6��&��VfW&W"#�Ɩ�7&3��GG��wwr�2�&r��2�ƖBևF�C ����fƖB�D�B�G&��F����V�v�C�3"v�GF����#������V�W#ࠣ�&������

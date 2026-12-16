@@ -1,0 +1,10 @@
+.gradle/
+.kotlin/
+**/build/
+**/target/
+app/src/main/jniLibs/
+*.apk
+*.aab
+*.jks
+*.keystore
+local.properties
