@@ -1,48 +1,59 @@
 # EchoClip
 
-Android 12+ local microphone replay scaffold. PCM is kept in a fixed 60 second Rust ring (16 kHz, signed 16-bit mono); export selects the requested tail and encodes a mono, 64 kbps MP3 using LAME. Kotlin writes the result through MediaStore to `Music/EchoClip/Clip_YYYY-MM-DD_HH-MM-SS.mp3`.
+**Instant microphone replay for Android.** EchoClip keeps a rolling 60-second audio buffer in memory and lets you save the last 15, 30, or 60 seconds as a mono MP3.
 
-## Layout
+## Features
 
-```text
-EchoClip/
-├── app/build.gradle.kts
-├── app/src/main/AndroidManifest.xml
-├── app/src/main/java/com/echoclip/app/{MainActivity,AudioCaptureService,ClipTileService,ClipStore,NativeBridge}.kt
-├── app/src/main/res/{drawable/ic_tile.xml,values/styles.xml}
-├── app/src/main/jniLibs/{arm64-v8a,armeabi-v7a,x86_64}/libechoclip.so
-├── build-debug.ps1
-├── gradlew.bat
-├── rust/Cargo.toml
-└── rust/src/lib.rs
-```
+- Fixed Rust ring buffer: 16 kHz, signed 16-bit mono PCM (about 1.83 MiB).
+- MP3 export at 64 kbps to `Music/EchoClip/` through MediaStore.
+- Microphone foreground service with an ongoing notification save action and Quick Settings tile.
+- Live microphone level and rolling buffer fill indicators.
+- Clip playback with seeking, a capture waveform, sharing, and renaming.
+- First launch setup, battery guidance, centered dark UI, and custom launcher icon.
+- Kotlin, Jetpack Compose, Rust, JNI, and LAME. No network permission; no continuous audio writes to storage.
 
-## Build and install
+## Download
 
-Requirements: Android SDK platform 35, NDK, JDK 17, Rust, and `cargo-ndk` (`cargo install cargo-ndk`). The checked-in `gradlew.bat` pins Gradle 8.11.1. Run from this directory in PowerShell:
+Download the signed APK from the **Releases** section. On first launch, grant microphone access and start capture while EchoClip is open. Add the **Save EchoClip** tile to Quick Settings to save clips from there while capture is running.
+
+## Build a debug APK
+
+Requirements: Android SDK 35, NDK 27.2.12479018, JDK 17, Rust, and `cargo-ndk` (`cargo install cargo-ndk`). The Gradle wrapper pins 8.11.1.
 
 ```powershell
 Set-ExecutionPolicy -Scope Process Bypass
 .\build-debug.ps1
 ```
 
-For a signed release, configure a signing config in `app/build.gradle.kts`, then run `gradle assembleRelease`.
+## Build a release APK
 
-## Platform notes
+Create a private signing keystore and set its credentials in the environment. Never commit the keystore or passwords.
 
-- Start microphone capture from the visible app after granting `RECORD_AUDIO`. Android restricts microphone foreground-service starts from the background; the Quick Settings tile therefore only requests a save while the service is already running.
-- The notification has a persistent save action. Android 13+ may require notification permission for normal drawer visibility.
-- Xiaomi HyperOS menu names vary by release and region. Allow Autostart and set the app battery policy to No restrictions if background capture is being stopped.
-- Audio is not written until the user saves. The selected MP3 bytes briefly occupy memory during export.
-- `ClipTileService` can only save if capture is active. Clip playback/share uses MediaStore URIs. Renaming is applied through MediaStore.
+```powershell
+$env:ECHOCLIP_RELEASE_STORE_FILE = 'C:\private\echoclip-release.jks'
+$env:ECHOCLIP_RELEASE_STORE_PASSWORD = '<store-password>'
+$env:ECHOCLIP_RELEASE_KEY_ALIAS = 'echoclip-release'
+$env:ECHOCLIP_RELEASE_KEY_PASSWORD = '<key-password>'
+.\build-release.ps1
+```
 
-## Permissions and privacy
+The script outputs `EchoClip-v1.1.0.apk`. Keep the signing key safe; future in-place app updates must use the same key.
 
-The app requests microphone permission for live capture and notification permission on Android 13+. It has no network permission and does not continuously write audio to flash.
+## Install with ADB
 
+```powershell
+adb install -r EchoClip-v1.1.0.apk
+adb shell monkey -p com.echoclip.app 1
+```
 
-The build script installs the required SDK packages and Rust Android targets, compiles Rust for Android, builds the debug APK, and copies it to `EchoClip-debug.apk`. Google requires accepting its Android SDK license once through `sdkmanager --licenses` before those SDK packages can install.
+## Platform behavior
 
-## Built artifact
+Start microphone capture from the visible app after granting `RECORD_AUDIO`. Android restricts microphone foreground-service starts from the background, so the Quick Settings tile saves only while capture is already running. On Xiaomi HyperOS, enable Autostart and set battery use to **No restrictions** if background recording is interrupted. Menu names vary by release.
 
-The verified debug APK is `EchoClip-debug.apk` (26.1 MB, package `com.echoclip.app`, min SDK 31, target SDK 35). The native libraries are included for arm64-v8a, armeabi-v7a, and x86_64.
+## Privacy and permissions
+
+EchoClip requests microphone permission for live capture and notification permission on Android 13+. It has no network permission. Audio stays in RAM until the user saves a clip; saved audio is local under `Music/EchoClip/`.
+
+## License
+
+The project license is in [`LICENSE`](LICENSE). The MP3 encoder and vendored LAME source retain their upstream license terms; see [`rust/vendor/mp3lame-sys/LICENSE`](rust/vendor/mp3lame-sys/LICENSE).

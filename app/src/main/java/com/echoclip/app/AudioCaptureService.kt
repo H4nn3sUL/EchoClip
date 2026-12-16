@@ -42,7 +42,16 @@ class AudioCaptureService : Service() {
         getSharedPreferences("settings", MODE_PRIVATE).edit().putBoolean("active", true).apply()
         captureThread = thread(name = "EchoClipCapture") {
             val chunk = ShortArray(size / 2)
-            while (recording) { val n = audio.read(chunk, 0, chunk.size, AudioRecord.READ_BLOCKING); if (n > 0) NativeBridge.nativePush(if (n == chunk.size) chunk.copyOf() else chunk.copyOf(n)) }
+            var meterTicks = 0
+            while (recording) {
+                val n = audio.read(chunk, 0, chunk.size, AudioRecord.READ_BLOCKING)
+                if (n > 0) {
+                    NativeBridge.nativePush(if (n == chunk.size) chunk.copyOf() else chunk.copyOf(n))
+                    var sum = 0.0
+                    for (i in 0 until n) { val sample = chunk[i].toDouble() / Short.MAX_VALUE; sum += sample * sample }
+                    if (++meterTicks % 4 == 0) getSharedPreferences("settings", MODE_PRIVATE).edit().putFloat("input_level", kotlin.math.sqrt(sum / n).toFloat()).apply()
+                }
+            }
         }
     }
     private fun saveClip() {

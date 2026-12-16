@@ -14,6 +14,7 @@ import java.util.Locale
 object ClipStore {
     fun save(context: Context, seconds: Int): Uri? {
         val bytes = NativeBridge.nativeExport(seconds) ?: return null
+        val waveform = NativeBridge.nativeWaveform(seconds, 96).joinToString(",")
         val stamp = SimpleDateFormat("yyyy-MM-dd_HH-mm-ss", Locale.US).format(Date())
         val values = ContentValues().apply {
             put(MediaStore.Audio.Media.DISPLAY_NAME, "Clip_$stamp.mp3")
@@ -27,6 +28,7 @@ object ClipStore {
             resolver.openOutputStream(uri)?.use { it.write(bytes) } ?: error("Cannot open clip output")
             values.clear(); values.put(MediaStore.Audio.Media.IS_PENDING, 0)
             resolver.update(uri, values, null, null)
+            context.getSharedPreferences("clip_waveforms", Context.MODE_PRIVATE).edit().putString(uri.lastPathSegment, waveform).apply()
             uri
         } catch (e: Exception) { resolver.delete(uri, null, null); null }
     }
@@ -42,4 +44,6 @@ object ClipStore {
         return result
     }
     fun player(context: Context, uri: Uri): MediaPlayer = MediaPlayer().apply { setDataSource(context, uri); prepare() }
+    fun waveform(context: Context, uri: Uri): List<Float> = context.getSharedPreferences("clip_waveforms", Context.MODE_PRIVATE)
+        .getString(uri.lastPathSegment, null)?.split(",")?.mapNotNull { it.toFloatOrNull() } ?: emptyList()
 }
